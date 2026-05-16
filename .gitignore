@@ -1,0 +1,27 @@
+.DS_Store
+
+# Build artifacts
+build/
+*.o
+*.out
+*.dSYM/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# LaTeX generated files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+
+# Local editor metadata
+.vscode/
+.idea/
+
+# Course handout kept local, not republished
+CSCI465ECEN433 Project Specification.pdf

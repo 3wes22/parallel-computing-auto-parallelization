@@ -1,0 +1,2 @@
+implementation,kernel,size,threads_or_ranks,seconds,checksum
+serial,matmul,64,1,0.00015537,124821.198600000265
