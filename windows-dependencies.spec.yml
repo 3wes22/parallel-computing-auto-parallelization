@@ -1,0 +1,66 @@
+name: parallel-computing-auto-parallelization-windows
+platform: windows-10-or-11
+recommended_shell: MSYS2 UCRT64
+
+required:
+  - name: Git
+    purpose: Clone the repository
+    install:
+      winget: winget install --id Git.Git -e
+
+  - name: MSYS2
+    purpose: Provides the UCRT64 shell, GNU Make, GCC/G++, and Unix-style scripts
+    install:
+      winget: winget install --id MSYS2.MSYS2 -e
+
+  - name: GCC / G++ with OpenMP
+    purpose: Build serial and OpenMP binaries
+    install_msys2_ucrt64: pacman -S --needed mingw-w64-ucrt-x86_64-gcc
+
+  - name: GNU Make
+    purpose: Run the project Makefile
+    install_msys2_ucrt64: pacman -S --needed make
+
+  - name: Python
+    purpose: Run smoke tests and result parsing scripts
+    install_msys2_ucrt64: pacman -S --needed mingw-w64-ucrt-x86_64-python mingw-w64-ucrt-x86_64-python-pip
+
+  - name: Matplotlib
+    purpose: Generate benchmark speedup plots
+    install_msys2_ucrt64: pacman -S --needed mingw-w64-ucrt-x86_64-python-matplotlib
+
+optional:
+  - name: Microsoft MPI Runtime and SDK
+    purpose: Build and run MPI experiments
+    notes:
+      - Install both the runtime and SDK from Microsoft.
+      - Add the MPI bin directory to PATH if the installer does not do it.
+      - If mpicxx is not available, serial and OpenMP tests still work.
+
+  - name: ISPC
+    purpose: Build SIMD implementations
+    notes:
+      - Download the Windows release from the official ISPC GitHub releases page.
+      - Extract it and add the folder containing ispc.exe to PATH.
+      - If ispc is not available, serial, OpenMP, and MPI tests still work.
+
+  - name: TeX Live or MiKTeX
+    purpose: Compile paper/main.tex into a PDF locally
+    notes:
+      - Overleaf can be used instead if local LaTeX setup is not needed.
+
+verification_commands:
+  - git --version
+  - g++ --version
+  - make --version
+  - python3 --version
+  - ispc --version
+  - mpicxx --version
+
+project_commands:
+  - git clone https://github.com/3wes22/parallel-computing-auto-parallelization.git
+  - cd parallel-computing-auto-parallelization
+  - make clean
+  - make test
+  - make bench
+  - python3 bench/parse_results.py results/raw/<benchmark-file>.csv

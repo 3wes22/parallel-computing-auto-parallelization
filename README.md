@@ -35,6 +35,10 @@ summaries, plotting tools, a proposal, and a paper draft.
 
 ## Build
 
+For Windows, follow the full dependency walkthrough in
+[`WINDOWS_SETUP.md`](WINDOWS_SETUP.md). A machine-readable dependency summary is
+also provided in [`windows-dependencies.spec.yml`](windows-dependencies.spec.yml).
+
 ```bash
 make all
 ```
